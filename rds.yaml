@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: ServerlessV2 Cluster
+Parameters:
+  MasterUsername:
+    Type: String
+    Value: "admin"
+  MasterUserPassword:
+    Type: String
+    NoEcho: true
+    Value: "Technobrain2025!"
+  DBClusterIdentifier:
+    Type: String
+  EngineVersion:
+    Type: String
+  MinCapacity:
+    Type: String
+  MaxCapacity:
+    Type: String
+Resources:
+  RDSDBCluster:
+    Type: 'AWS::RDS::DBCluster'
+    Properties:
+      Engine: aurora-mysql
+      DBClusterIdentifier: !Ref DBClusterIdentifier
+      EngineVersion: !Ref EngineVersion
+      MasterUsername: !Ref MasterUsername
+      MasterUserPassword: !Ref MasterUserPassword
+      ServerlessV2ScalingConfiguration:
+        MinCapacity: !Ref MinCapacity
+        MaxCapacity: !Ref MaxCapacity
+      VpcId: !Ref lks-jaktim2-almer
+      
+  RDSDBInstance:
+    Type: 'AWS::RDS::DBInstance'
+    Properties:
+      Engine: aurora-mysql
+      DBInstanceClass: db.serverless
+      DBClusterIdentifier: !Ref LKS-RDS-Apps
+

@@ -1,0 +1,21 @@
+Parameters:    
+  lifecyclePolicyText:
+    Type: String
+  repositoryName:
+    Type: String
+  registryId:
+    Type: String
+Resources:
+  MyRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      LifecyclePolicy:
+        LifecyclePolicyText: !Ref lifecyclePolicyText
+        RegistryId: !Ref registryId
+      RepositoryName: !Ref repositoryName
+      Tags:
+        - Key: Name
+          Value: !Ref lks-ecr-almer
+Outputs:    
+  Arn:
+    Value: !GetAtt MyRepository.Arn

@@ -1,0 +1,41 @@
+Resources:  
+  SG-LB:
+    Type: AWS::EC2::SecurityGroup
+    DependsOn: VPC
+    Properties:
+      GroupDescription: SG for load balancer
+      VpcId: !Ref lks-jaktim2-almer
+      SecurityGroupIngress:
+        - IpProtocol: http
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 10.0.1.0/24
+        - IpProtocol: https
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 10.0.2.0/24
+
+  SG-Apps:
+    Type: AWS::EC2::SecurityGroup
+    DependsOn: VPC
+    Properties:
+      GroupDescription: SG for apps
+      VpcId: !Ref lks-jaktim2-almer
+      SecurityGroupIngress:
+        - IpProtocol: nfs
+          FromPort: 2049
+          ToPort: 2049
+          CidrIp: 10.0.3.0/24
+        - IpProtocol: tcp
+          FromPort: 3306
+          ToPort: 3306
+          CidrIp: 10.0.4.0/24
+
+Outputs:
+  SGLBID:
+    Description: Security Group ID for Load Balancer
+    Value: !Ref SG-LB
+
+  SGAppsID:
+    Description: Security Group ID for Apps
+    Value: !Ref SG-Apps
